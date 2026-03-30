@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jihan's Fat Loss Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --surface2: #181818;
+      --border: rgba(255,255,255,0.07);
+      --accent: #f0b429;
+      --accent2: #e8734a;
+      --text: #f0ede8;
+      --muted: #888;
+      --green: #4ade80;
+      --blue: #60a5fa;
+      --red: #f87171;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NOISE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* TYPOGRAPHY */
+    h1, h2, h3, h4 { font-family: 'Syne', sans-serif; line-height: 1.15; }
+
+    /* LAYOUT */
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+    .nav-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface2); }
+
+    /* HERO */
+    .hero {
+      padding: 100px 0 80px;
+      text-align: center;
+      position: relative;
+    }
+    .hero-glow {
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(240,180,41,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(240,180,41,0.12);
+      color: var(--accent);
+      border: 1px solid rgba(240,180,41,0.25);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 80px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+      line-height: 1.05;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 480px;
+      margin: 0 auto 48px;
+    }
+    .stat-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 10px 20px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .stat-pill span { color: var(--accent); font-weight: 700; }
+
+    /* SECTION */
+    section { padding: 80px 0; border-top: 1px solid var(--border); }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 40px;
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-2px); }
+
+    /* CALORIE BLOCK */
+    .calc-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .calc-step {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .calc-step-label { color: var(--muted); font-size: 14px; }
+    .calc-step-val { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 18px; color: var(--accent); white-space: nowrap; }
+    .calc-formula {
+      background: rgba(240,180,41,0.06);
+      border: 1px solid rgba(240,180,41,0.2);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--muted);
+      font-family: monospace;
+      margin-bottom: 28px;
+      line-height: 1.9;
+    }
+    .result-box {
+      background: linear-gradient(135deg, rgba(240,180,41,0.1), rgba(232,115,74,0.08));
+      border: 1px solid rgba(240,180,41,0.3);
+      border-radius: var(--radius);
+      padding: 28px;
+      text-align: center;
+    }
+    .result-box .big-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -2px;
+      line-height: 1;
+    }
+    .result-box .big-label { color: var(--muted); font-size: 14px; margin-top: 6px; }
+
+    /* MACROS */
+    .macro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .macro-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+    }
+    .macro-card.protein { border-color: rgba(74,222,128,0.3); }
+    .macro-card.carbs { border-color: rgba(96,165,250,0.3); }
+    .macro-card.fats { border-color: rgba(248,180,0,0.3); }
+    .macro-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1;
+    }
+    .macro-card.protein .macro-num { color: var(--green); }
+    .macro-card.carbs .macro-num { color: var(--blue); }
+    .macro-card.fats .macro-num { color: var(--accent); }
+    .macro-unit { font-size: 18px; font-weight: 400; }
+    .macro-name { color: var(--muted); font-size: 13px; margin-top: 8px; letter-spacing: 1px; text-transform: uppercase; }
+    .macro-why { font-size: 13px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
+
+    /* MEAL PLAN */
+    .day-grid { display: flex; flex-direction: column; gap: 20px; }
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .day-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      background: var(--surface2);
+      cursor: pointer;
+      gap: 16px;
+      transition: background 0.2s;
+    }
+    .day-header:hover { background: #1f1f1f; }
+    .day-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 18px; }
+    .day-cals {
+      font-size: 13px;
+      color: var(--accent);
+      background: rgba(240,180,41,0.1);
+      border: 1px solid rgba(240,180,41,0.2);
+      padding: 4px 12px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+    .day-chevron { color: var(--muted); transition: transform 0.3s; font-size: 18px; flex-shrink: 0; }
+    .day-card.open .day-chevron { transform: rotate(180deg); }
+    .day-body { display: none; padding: 20px 24px; }
+    .day-card.open .day-body { display: block; }
+    .meal { border-bottom: 1px solid var(--border); padding: 16px 0; }
+    .meal:last-child { border-bottom: none; }
+    .meal-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .meal-type {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--surface2);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .meal-name { font-weight: 600; font-size: 15px; }
+    .meal-desc { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+    .meal-macros { display: flex; gap: 12px; flex-wrap: wrap; }
+    .macro-badge {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .mb-cal { background: rgba(255,255,255,0.05); color: var(--text); }
+    .mb-p { background: rgba(74,222,128,0.1); color: var(--green); }
+    .mb-c { background: rgba(96,165,250,0.1); color: var(--blue); }
+    .mb-f { background: rgba(240,180,41,0.1); color: var(--accent); }
+    .batch-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--accent2);
+      background: rgba(232,115,74,0.1);
+      border: 1px solid rgba(232,115,74,0.2);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 8px;
+    }
+
+    /* SNACKS */
+    .snack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .snack-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .snack-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .snack-old { color: var(--red); font-size: 13px; text-decoration: line-through; margin-bottom: 4px; }
+    .snack-new { font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+    .snack-desc { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+    .snack-cal { font-size: 13px; color: var(--accent); font-weight: 600; }
+
+    /* RULES */
+    .rules-list { display: flex; flex-direction: column; gap: 16px; }
+    .rule-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+    .rule-card:hover { border-color: rgba(240,180,41,0.3); }
+    .rule-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: rgba(240,180,41,0.2);
+      line-height: 1;
+      flex-shrink: 0;
+      width: 40px;
+    }
+    .rule-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .rule-body { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* TIMELINE */
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+    }
+    .timeline-item { position: relative; margin-bottom: 32px; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -28px; top: 6px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(240,180,41,0.5);
+    }
+    .timeline-period { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    .timeline-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .timeline-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* HYDRATION */
+    .hydration-target {
+      background: linear-gradient(135deg, rgba(96,165,250,0.08), rgba(96,165,250,0.04));
+      border: 1px solid rgba(96,165,250,0.2);
+      border-radius: var(--radius);
+      padding: 32px;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .hydration-target .big-num { font-family: 'Syne', sans-serif; font-size: 64px; font-weight: 800; color: var(--blue); letter-spacing: -3px; line-height: 1; }
+    .hydration-target .big-label { color: var(--muted); font-size: 15px; margin-top: 6px; }
+
+    /* SUPPLEMENTS */
+    .supp-grid { display: flex; flex-direction: column; gap: 16px; }
+    .supp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: start;
+    }
+    .supp-name { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+    .supp-detail { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .supp-dose {
+      background: rgba(240,180,41,0.1);
+      border: 1px solid rgba(240,180,41,0.2);
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .supp-dose small { display: block; font-size: 10px; color: var(--muted); font-family: 'DM Sans', sans-serif; font-weight: 400; margin-top: 2px; }
+
+    /* WARNING BOX */
+    .warn-box {
+      background: rgba(248,113,113,0.06);
+      border: 1px solid rgba(248,113,113,0.2);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 32px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .warn-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+    /* TIPS GRID */
+    .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tip-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      font-size: 14px;
+    }
+    .tip-card strong { display: block; margin-bottom: 4px; color: var(--text); }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s cubic-bezier(0,0,0.2,1), transform 0.6s cubic-bezier(0,0,0.2,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .macro-grid { grid-template-columns: 1fr; }
+      .snack-grid { grid-template-columns: 1fr; }
+      .tips-grid { grid-template-columns: 1fr; }
+      .supp-card { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding: 60px 0 50px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Jihan's Plan 🔥</div>
+    <ul class="nav-links">
+      <li><a href="#calories">Calories</a></li>
+      <li><a href="#macros">Macros</a></li>
+      <li><a href="#meals">Meal Plan</a></li>
+      <li><a href="#snacks">Snacks</a></li>
+      <li><a href="#rules">Rules</a></li>
+      <li><a href="#timeline">Timeline</a></li>
+      <li><a href="#hydration">Hydration</a></li>
+      <li><a href="#supplements">Supps</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-tag">Your Personal Fat Loss Blueprint</div>
+    <h1>Get <span>Lean</span>,<br/>Look Aesthetic.</h1>
+    <p class="hero-sub">A personalised 8-week nutrition plan built around your food, your lifestyle, your goals.</p>
+    <div class="stat-row">
+      <div class="stat-pill">Age <span>21</span></div>
+      <div class="stat-pill">Weight <span>83kg</span></div>
+      <div class="stat-pill">Target <span>Aesthetic + Debloat</span></div>
+      <div class="stat-pill">Timeline <span>8 Weeks</span></div>
+      <div class="stat-pill">Gym <span>5x / week</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CALORIES -->
+<section id="calories">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Section 01</div>
+      <h2 class="section-title">Your Calorie Target</h2>
+    </div>
+
+    <div class="warn-box reveal">
+      <span class="warn-icon">⚠️</span>
+      <span><strong style="color:var(--red)">Warning:</strong> Generic online calorie calculators are notoriously inaccurate, especially for active people. Most underestimate TDEE significantly. The most accurate method is tracking your food for 2 weeks without changing anything — if your weight stays stable, <em>that</em> number is your true maintenance. No formula beats real-world data from your own body.</span>
+    </div>
+
+    <div class="card reveal">
+      <h3 style="margin-bottom:20px; font-size:18px;">Mifflin-St Jeor Calculation</h3>
+      <div class="calc-formula">
+        BMR = (10 × 83kg) + (6.25 × 174cm) − (5 × 21) + 5<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;= 830 + 1,087.5 − 105 + 5<br/>
+        &nbsp;&nbsp;&nbsp;&nbsp;= <strong style="color:var(--accent)">1,817 kcal</strong>
+      </div>
+      <div class="calc-steps">
+        <div class="calc-step">
+          <span class="calc-step-label">📐 BMR (Base Metabolic Rate)</span>
+          <span class="calc-step-val">1,817 kcal</span>
+        </div>
+        <div class="calc-step">
+          <span class="calc-step-label">⚡ Activity Multiplier — Student + Gym 5×/week (Moderately Active × 1.55)</span>
+          <span class="calc-step-val">× 1.55</span>
+        </div>
+        <div class="calc-step">
+          <span class="calc-step-label">🔥 TDEE (Total Daily Energy Expenditure)</span>
+          <span class="calc-step-val">2,816 kcal</span>
+        </div>
+        <div class="calc-step">
+          <span class="calc-step-label">📉 Deficit (−500 kcal for ~1lb/week fat loss)</span>
+          <span class="calc-step-val" style="color:var(--red)">−500 kcal</span>
+        </div>
+      </div>
+      <div class="result-box">
+        <div class="big-num">2,300</div>
+        <div class="big-label">kcal / day — Your Fat Loss Target</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MACROS -->
+<section id="macros">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Section 02</div>
+      <h2 class="section-title">Daily Macros</h2>
+    </div>
+    <div class="macro-grid reveal">
+      <div class="macro-card protein">
+        <div class="macro-num">180<span class="macro-unit">g</span></div>
+        <div class="macro-name">Protein</div>
+        <div class="macro-why">~2.2g/kg bodyweight. Preserves muscle while cutting, keeps you full, high thermic effect. Non-negotiable.</div>
+      </div>
+      <div class="macro-card carbs">
+        <div class="macro-num">240<span class="macro-unit">g</span></div>
+        <div class="macro-name">Carbohydrates</div>
+        <div class="macro-why">Fuels your 5×/week gym sessions. Don't fear carbs — they're your performance fuel. Rice and potatoes are your friends.</div>
+      </div>
+      <div class="macro-card fats">
+        <div class="macro-num">65<span class="macro-unit">g</span></div>
+        <div class="macro-name">Fats</div>
+        <div class="macro-why">Hormonal health, satiety, keeps testosterone healthy during a cut. Don't go lower.</div>
+      </div>
+    </div>
+    <div class="card reveal" style="margin-top:20px; text-align:center;">
+      <strong>Total: ~2,305 kcal</strong> &nbsp;·&nbsp; <span style="color:var(--muted); font-size:14px;">Protein is the priority. Hit 180g every single day like it's your job.</span>
+    </div>
+  </div>
+</section>
+
+<!-- MEAL PLAN -->
+<section id="meals">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Section 03</div>
+      <h2 class="section-title">7-Day Meal Plan</h2>
+      <p style="color:var(--muted); margin-bottom:40px; font-size:15px;">Click any day to expand. 📦 = great for batch cooking.</p>
+    </div>
+
+    <div class="day-grid">
+
+      <!-- MONDAY -->
+      <div class="day-card reveal">
+        <div class="day-header" onclick="toggleDay(this)">
+          <span class="day-title">🟡 Monday — Curry Monday, Obviously</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="day-cals">~2,010 kcal</span>
+            <span class="day-chevron">▾</span>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Breakfast</span><span class="meal-name">Masala Scrambled Eggs on Toast</span></div>
+            <div class="meal-desc">4 eggs scrambled with cumin, turmeric, onion, tomato + 2 slices wholegrain toast</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">500 kcal</span><span class="macro-badge mb-p">32g P</span><span class="macro-badge mb-c">45g C</span><span class="macro-badge mb-f">18g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Lunch</span><span class="meal-name">Chicken Rice Bowl</span></div>
+            <div class="meal-desc">200g grilled chicken breast, 150g cooked basmati rice, cucumber raita (Greek yogurt + cucumber)</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">520 kcal</span><span class="macro-badge mb-p">52g P</span><span class="macro-badge mb-c">48g C</span><span class="macro-badge mb-f">8g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Dinner</span><span class="meal-name">Chicken Curry + Rice + Small Naan <span class="batch-tag">📦 Batch</span></span></div>
+            <div class="meal-desc">250g chicken breast, tomato-based curry sauce, 150g basmati rice, small naan</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">680 kcal</span><span class="macro-badge mb-p">58g P</span><span class="macro-badge mb-c">72g C</span><span class="macro-badge mb-f">14g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Dessert</span><span class="meal-name">Greek Yogurt + Honey</span></div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">150 kcal</span><span class="macro-badge mb-p">12g P</span><span class="macro-badge mb-c">18g C</span><span class="macro-badge mb-f">3g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Snack</span><span class="meal-name">2 Boiled Eggs + Tea</span></div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">160 kcal</span><span class="macro-badge mb-p">12g P</span><span class="macro-badge mb-c">1g C</span><span class="macro-badge mb-f">11g F</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TUESDAY -->
+      <div class="day-card reveal">
+        <div class="day-header" onclick="toggleDay(this)">
+          <span class="day-title">🌶️ Tuesday — Spicy Potato Tuesday</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="day-cals">~1,920 kcal</span>
+            <span class="day-chevron">▾</span>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Breakfast</span><span class="meal-name">Egg & Potato Hash</span></div>
+            <div class="meal-desc">3 eggs, 200g diced potatoes, onion, paprika, pan fried light</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">480 kcal</span><span class="macro-badge mb-p">24g P</span><span class="macro-badge mb-c">42g C</span><span class="macro-badge mb-f">22g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Lunch</span><span class="meal-name">Chicken Wrap</span></div>
+            <div class="meal-desc">180g shredded chicken, wholegrain wrap, Greek yogurt sauce, lettuce, tomato</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">490 kcal</span><span class="macro-badge mb-p">46g P</span><span class="macro-badge mb-c">38g C</span><span class="macro-badge mb-f">12g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Dinner</span><span class="meal-name">Aloo Keema — Minced Chicken & Potato Curry <span class="batch-tag">📦 Batch</span></span></div>
+            <div class="meal-desc">250g lean chicken mince, 2 medium potatoes, peas, spices, 100g rice</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">650 kcal</span><span class="macro-badge mb-p">55g P</span><span class="macro-badge mb-c">68g C</span><span class="macro-badge mb-f">12g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Dessert</span><span class="meal-name">2 Plain Biscuits + Tea</span></div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">160 kcal</span><span class="macro-badge mb-p">2g P</span><span class="macro-badge mb-c">24g C</span><span class="macro-badge mb-f">6g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Snack</span><span class="meal-name">2 Boiled Eggs</span></div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">140 kcal</span><span class="macro-badge mb-p">12g P</span><span class="macro-badge mb-c">1g C</span><span class="macro-badge mb-f">10g F</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEDNESDAY -->
+      <div class="day-card reveal">
+        <div class="day-header" onclick="toggleDay(this)">
+          <span class="day-title">💪 Wednesday — High Protein Hump Day</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="day-cals">~1,900 kcal</span>
+            <span class="day-chevron">▾</span>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Breakfast</span><span class="meal-name">4 Egg Masala Omelette</span></div>
+            <div class="meal-desc">4 eggs with onion, tomato, green chilli</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">320 kcal</span><span class="macro-badge mb-p">28g P</span><span class="macro-badge mb-c">6g C</span><span class="macro-badge mb-f">20g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Lunch</span><span class="meal-name">Chicken & Rice — Seasoned Properly</span></div>
+            <div class="meal-desc">220g chicken breast, 180g cooked rice, garlic + cumin seasoning, side salad</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">560 kcal</span><span class="macro-badge mb-p">56g P</span><span class="macro-badge mb-c">52g C</span><span class="macro-badge mb-f">10g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Dinner</span><span class="meal-name">Chicken Tikka Masala + Rice <span class="batch-tag">📦 Batch</span></span></div>
+            <div class="meal-desc">Lighter yogurt-based version, 250g chicken, 150g basmati</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">620 kcal</span><span class="macro-badge mb-p">54g P</span><span class="macro-badge mb-c">60g C</span><span class="macro-badge mb-f">16g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Dessert 🎉</span><span class="meal-name">Mango Lassi — Secret Low-Cal Treat</span></div>
+            <div class="meal-desc">Low-fat yogurt + half mango blended — tastes like a cheat, isn't</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">180 kcal</span><span class="macro-badge mb-p">8g P</span><span class="macro-badge mb-c">30g C</span><span class="macro-badge mb-f">2g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Snack</span><span class="meal-name">2 Boiled Eggs + 1 Biscuit</span></div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">220 kcal</span><span class="macro-badge mb-p">13g P</span><span class="macro-badge mb-c">12g C</span><span class="macro-badge mb-f">12g F</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- THURSDAY -->
+      <div class="day-card reveal">
+        <div class="day-header" onclick="toggleDay(this)">
+          <span class="day-title">🥔 Thursday — Potato Boss Thursday</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="day-cals">~1,960 kcal</span>
+            <span class="day-chevron">▾</span>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Breakfast</span><span class="meal-name">Boiled Eggs + Toast</span></div>
+            <div class="meal-desc">3 boiled eggs + 2 slices toast + tea</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">400 kcal</span><span class="macro-badge mb-p">24g P</span><span class="macro-badge mb-c">36g C</span><span class="macro-badge mb-f">14g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Lunch</span><span class="meal-name">Chicken & Roasted Potato Bowl</span></div>
+            <div class="meal-desc">200g chicken breast, 250g roasted potatoes (light oil, paprika, garlic), yogurt dip</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">580 kcal</span><span class="macro-badge mb-p">50g P</span><span class="macro-badge mb-c">52g C</span><span class="macro-badge mb-f">16g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Dinner</span><span class="meal-name">Chicken Karahi + 2 Chapatis <span class="batch-tag">📦 Batch</span></span></div>
+            <div class="meal-desc">250g chicken, tomato-ginger-garlic karahi base, 2 medium chapatis</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">660 kcal</span><span class="macro-badge mb-p">56g P</span><span class="macro-badge mb-c">58g C</span><span class="macro-badge mb-f">20g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Dessert</span><span class="meal-name">Greek Yogurt + Granola</span></div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">180 kcal</span><span class="macro-badge mb-p">10g P</span><span class="macro-badge mb-c">20g C</span><span class="macro-badge mb-f">5g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Snack</span><span class="meal-name">2 Boiled Eggs</span></div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">140 kcal</span><span class="macro-badge mb-p">12g P</span><span class="macro-badge mb-c">1g C</span><span class="macro-badge mb-f">10g F</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRIDAY -->
+      <div class="day-card reveal">
+        <div class="day-header" onclick="toggleDay(this)">
+          <span class="day-title">🎉 Friday — Feel-Good Friday</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="day-cals">~1,950 kcal</span>
+            <span class="day-chevron">▾</span>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Breakfast</span><span class="meal-name">Masala Omelette + Toast</span></div>
+            <div class="meal-desc">3 egg masala omelette + 2 slices toast</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">420 kcal</span><span class="macro-badge mb-p">28g P</span><span class="macro-badge mb-c">32g C</span><span class="macro-badge mb-f">18g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Lunch</span><span class="meal-name">Chicken Shawarma-Style Wrap</span></div>
+            <div class="meal-desc">Yogurt sauce, spices, cucumber, 180g chicken in a wholegrain wrap</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">490 kcal</span><span class="macro-badge mb-p">44g P</span><span class="macro-badge mb-c">40g C</span><span class="macro-badge mb-f">14g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Dinner 🎉</span><span class="meal-name">Fakeaway Chicken Biryani — Secret Low-Cal</span></div>
+            <div class="meal-desc">250g chicken, 150g basmati, biryani spices, caramelised onion, raita. Tastes like a full cheat meal. Isn't.</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">680 kcal</span><span class="macro-badge mb-p">56g P</span><span class="macro-badge mb-c">72g C</span><span class="macro-badge mb-f">14g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Dessert</span><span class="meal-name">Light Kheer (Rice Pudding)</span></div>
+            <div class="meal-desc">Small portion, low-fat milk, cardamom</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">200 kcal</span><span class="macro-badge mb-p">7g P</span><span class="macro-badge mb-c">34g C</span><span class="macro-badge mb-f">4g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Snack</span><span class="meal-name">2 Boiled Eggs + Tea</span></div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">160 kcal</span><span class="macro-badge mb-p">12g P</span><span class="macro-badge mb-c">1g C</span><span class="macro-badge mb-f">11g F</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SATURDAY -->
+      <div class="day-card reveal">
+        <div class="day-header" onclick="toggleDay(this)">
+          <span class="day-title">💪 Saturday — Gains Saturday</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="day-cals">~2,010 kcal</span>
+            <span class="day-chevron">▾</span>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Breakfast</span><span class="meal-name">Big Post-Gym Egg + Potato Scramble</span></div>
+            <div class="meal-desc">4 egg scramble + potatoes + onion — big breakfast energy</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">520 kcal</span><span class="macro-badge mb-p">30g P</span><span class="macro-badge mb-c">38g C</span><span class="macro-badge mb-f">24g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Lunch</span><span class="meal-name">Chicken Breast + Rice + Yogurt</span></div>
+            <div class="meal-desc">200g chicken breast, 200g cooked rice, plain yogurt</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">540 kcal</span><span class="macro-badge mb-p">54g P</span><span class="macro-badge mb-c">52g C</span><span class="macro-badge mb-f">8g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Dinner</span><span class="meal-name">Chicken & Chickpea Curry <span class="batch-tag">📦 Batch</span></span></div>
+            <div class="meal-desc">200g chicken, 1 can chickpeas, tomato curry base, 120g rice</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">650 kcal</span><span class="macro-badge mb-p">52g P</span><span class="macro-badge mb-c">68g C</span><span class="macro-badge mb-f">14g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Dessert</span><span class="meal-name">2 Biscuits + Chai — You've Earned It</span></div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">160 kcal</span><span class="macro-badge mb-p">2g P</span><span class="macro-badge mb-c">24g C</span><span class="macro-badge mb-f">6g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Snack</span><span class="meal-name">2 Boiled Eggs</span></div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">140 kcal</span><span class="macro-badge mb-p">12g P</span><span class="macro-badge mb-c">1g C</span><span class="macro-badge mb-f">10g F</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUNDAY -->
+      <div class="day-card reveal">
+        <div class="day-header" onclick="toggleDay(this)">
+          <span class="day-title">😌 Sunday — Slow Sunday Reset</span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="day-cals">~1,970 kcal</span>
+            <span class="day-chevron">▾</span>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Breakfast</span><span class="meal-name">Egg Fried Rice</span></div>
+            <div class="meal-desc">3 eggs, 150g cooked rice, soy sauce, spring onion</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">480 kcal</span><span class="macro-badge mb-p">24g P</span><span class="macro-badge mb-c">52g C</span><span class="macro-badge mb-f">16g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Lunch</span><span class="meal-name">Leftover Curry Bowl + Chapati</span></div>
+            <div class="meal-desc">Batch cooked curry from earlier in the week — Sunday sorted</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">580 kcal</span><span class="macro-badge mb-p">50g P</span><span class="macro-badge mb-c">54g C</span><span class="macro-badge mb-f">16g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Dinner</span><span class="meal-name">One-Pot Chicken & Potato Stew</span></div>
+            <div class="meal-desc">Simple, garam masala, ginger, garlic — throw it all in and forget about it</div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">580 kcal</span><span class="macro-badge mb-p">52g P</span><span class="macro-badge mb-c">48g C</span><span class="macro-badge mb-f">14g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Dessert</span><span class="meal-name">Greek Yogurt + Honey + Crushed Biscuit</span></div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">190 kcal</span><span class="macro-badge mb-p">10g P</span><span class="macro-badge mb-c">26g C</span><span class="macro-badge mb-f">5g F</span></div>
+          </div>
+          <div class="meal">
+            <div class="meal-header"><span class="meal-type">Snack</span><span class="meal-name">2 Boiled Eggs</span></div>
+            <div class="meal-macros"><span class="macro-badge mb-cal">140 kcal</span><span class="macro-badge mb-p">12g P</span><span class="macro-badge mb-c">1g C</span><span class="macro-badge mb-f">10g F</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SNACKS -->
+<section id="snacks">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Section 04</div>
+      <h2 class="section-title">Snack Swaps</h2>
+    </div>
+    <div class="snack-grid">
+      <div class="snack-card reveal">
+        <div class="snack-old">Plain biscuits</div>
+        <div class="snack-new">🍪 Protein Biscuits</div>
+        <div class="snack-desc">McVitie's Protein Digestives or similar — same crunch, same vibe, actual protein content. You won't know the difference.</div>
+        <div class="snack-cal">~130 kcal · 8g protein</div>
+      </div>
+      <div class="snack-card reveal">
+        <div class="snack-old">Sugary chai / sweet tea</div>
+        <div class="snack-new">☕ Proper Chai, Less Sugar</div>
+        <div class="snack-desc">Semi-skimmed milk, 1 sweetener instead of 2 sugars. Same ritual, half the calories. Do it gradually — you won't notice after a week.</div>
+        <div class="snack-cal">~60 kcal vs ~120 kcal</div>
+      </div>
+      <div class="snack-card reveal">
+        <div class="snack-old">Late night biscuits (habit)</div>
+        <div class="snack-new">🥚 2 Boiled Eggs Before Bed</div>
+        <div class="snack-desc">Already in your routine. Kills hunger dead, adds 12g protein, and slow-digesting protein at night actually supports muscle recovery while you sleep.</div>
+        <div class="snack-cal">~140 kcal · 12g protein</div>
+      </div>
+      <div class="snack-card reveal">
+        <div class="snack-old">Nothing savoury currently</div>
+        <div class="snack-new">🌶️ Roasted Spiced Chickpeas</div>
+        <div class="snack-desc">Toss canned chickpeas in cumin, paprika, salt, roast at 200°C for 25 mins. Addictively crunchy. Batch make a jar on Sunday.</div>
+        <div class="snack-cal">~150 kcal per handful</div>
+      </div>
+      <div class="snack-card reveal" style="grid-column: span 2;">
+        <div class="snack-old">Mid-day biscuits (boredom)</div>
+        <div class="snack-new">🍯 Greek Yogurt + Honey</div>
+        <div class="snack-desc">Sweet fix, 15g protein, genuinely filling. If your sweet craving hits mid-afternoon, this stops it dead. Add a sprinkle of granola if you want texture.</div>
+        <div class="snack-cal">~150 kcal · 15g protein</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="rules">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Section 05</div>
+      <h2 class="section-title">Your 5 Personal Rules</h2>
+    </div>
+    <div class="rules-list">
+      <div class="rule-card reveal">
+        <div class="rule-num">01</div>
+        <div>
+          <div class="rule-title">Hit 180g protein every single day. No exceptions.</div>
+          <div class="rule-body">You love chicken and eggs — you have zero excuse to miss this. If you're short at dinner, two boiled eggs before bed fixes it. Protein is the one number that cannot slide. It's the difference between losing fat and losing fat + muscle.</div>
+        </div>
+      </div>
+      <div class="rule-card reveal">
+        <div class="rule-num">02</div>
+        <div>
+          <div class="rule-title">Sleep is part of your plan, not optional recovery.</div>
+          <div class="rule-body">5–6 hours is actively sabotaging you. Higher cortisol = more face puffiness, more cravings, slower fat loss, worse gym sessions. Even getting to 7 hours 4 nights a week will visibly change how your face looks within weeks. Set a hard sleep time and treat it like a training session.</div>
+        </div>
+      </div>
+      <div class="rule-card reveal">
+        <div class="rule-num">03</div>
+        <div>
+          <div class="rule-title">Batch cook twice a week. Stop overthinking food.</div>
+          <div class="rule-body">You eat the same 5 things anyway. Make a big pot of curry or karahi on Sunday and Wednesday, portion it out, done. Decision fatigue kills diets faster than cravings do. When food is ready, you eat right. When it isn't, you raid the biscuit tin.</div>
+        </div>
+      </div>
+      <div class="rule-card reveal">
+        <div class="rule-num">04</div>
+        <div>
+          <div class="rule-title">The biscuits stay — but they get a slot, not a free pass.</div>
+          <div class="rule-body">You're not cutting them out. But they go in the plan intentionally — 2 with your chai, accounted for. The moment snacking becomes mindless is when it derails you. Keep them, count them, enjoy them guilt-free.</div>
+        </div>
+      </div>
+      <div class="rule-card reveal">
+        <div class="rule-num">05</div>
+        <div>
+          <div class="rule-title">Cigarettes suppress appetite — don't let that fool you.</div>
+          <div class="rule-body">Smoking blunts hunger signals so you might think you're eating enough when you're quietly missing your protein targets. Don't rely on "I'm not hungry" as a guide. Eat your meals on schedule regardless of whether you feel like it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Section 06</div>
+      <h2 class="section-title">Realistic Timeline</h2>
+      <p style="color:var(--muted); margin-bottom:40px; font-size:15px;">Honest projections. No false promises. But the upside is real.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-period">Weeks 1–2</div>
+        <div class="timeline-title">The Debloat Phase 💧</div>
+        <div class="timeline-desc">Water weight drops fast — especially with reduced processed snacks and proper hydration. Your face will start looking less puffy here. Scale might drop 1.5–2.5kg but a lot of that is water. Still feels amazing though. The jaw starts to show.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Weeks 3–5</div>
+        <div class="timeline-title">True Fat Loss Kicks In 🔥</div>
+        <div class="timeline-desc">Expect roughly 0.5–1kg per week of actual fat loss. You'll start noticing your jaw and cheekbones more. Waist starts tightening slightly. Gym performance stays solid because you're fuelling properly. This is where consistency pays off visibly.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">Weeks 6–8</div>
+        <div class="timeline-title">The Aesthetic Shift 🏆</div>
+        <div class="timeline-desc">Realistically 4–6kg lighter than today with visible changes to your face, waist and overall sharpness — especially with 5x gym sessions maintaining muscle underneath. You won't be shredded, but you'll look noticeably leaner and less soft. The face debloat will be dramatic if sleep improves.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-period">The Honest Caveat</div>
+        <div class="timeline-title">Sleep Is The Variable</div>
+        <div class="timeline-desc">The biggest threat to your timeline isn't the diet plan — it's the sleep. Fix that and your results accelerate noticeably. The face bloat you're after is probably 40% hydration and sleep, 60% diet. You're already nailing the diet side.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HYDRATION -->
+<section id="hydration">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Section 07</div>
+      <h2 class="section-title">Hydration Target</h2>
+    </div>
+    <div class="hydration-target reveal">
+      <div style="display:flex; justify-content:center; gap:40px; flex-wrap:wrap; align-items:center;">
+        <div>
+          <div class="big-num">2.9L</div>
+          <div class="big-label">Rest Days</div>
+        </div>
+        <div style="color:var(--muted); font-size:30px;">→</div>
+        <div>
+          <div class="big-num">3.4L</div>
+          <div class="big-label">Training Days</div>
+        </div>
+      </div>
+      <div style="color:var(--muted); font-size:13px; margin-top:16px;">83kg × 35ml = 2,905ml base + 500ml per gym session</div>
+    </div>
+    <div class="tips-grid reveal">
+      <div class="tip-card">
+        <strong>🍶 The 1L Bottle Rule</strong>
+        Get a 1L bottle and finish it 3 times before bed. Simple, no app needed, works every time.
+      </div>
+      <div class="tip-card">
+        <strong>🍽️ One Glass Before Every Meal</strong>
+        Drink a full glass before each meal. Reduces appetite slightly and keeps you on track. Free calorie control hack.
+      </div>
+      <div class="tip-card">
+        <strong>☕ Chai Counts</strong>
+        Your tea and chai count toward hydration — don't stress about those. Just don't use them as a substitute for water entirely.
+      </div>
+      <div class="tip-card">
+        <strong>🏋️ Bottle Next to Gym Bag</strong>
+        Keep a bottle next to your gym kit so it's the first thing you grab post-session. Cold water after training is actually one of the best habits you can build.
+      </div>
+    </div>
+    <div class="card reveal" style="margin-top:20px;">
+      <h3 style="margin-bottom:12px; font-size:17px;">Why Hydration Matters for Fat Loss</h3>
+      <p style="color:var(--muted); font-size:14px; line-height:1.8;">
+        When you're even mildly dehydrated your body holds water subcutaneously — which is literally what causes that puffy, soft face look. Proper hydration flushes that. It also reduces false hunger signals (your brain frequently confuses thirst for hunger), keeps your metabolism running properly, and improves gym performance which means better sessions and more fat burned. The face debloat you're after is substantially hydration-dependent. This is not a minor thing to tick off — it's a major lever.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPLEMENTS -->
+<section id="supplements">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Section 08</div>
+      <h2 class="section-title">Supplement Stack</h2>
+      <p style="color:var(--muted); margin-bottom:8px; font-size:15px;">Evidence-backed only. Nothing unnecessary.</p>
+      <p style="color:var(--accent); font-size:13px; margin-bottom:40px; font-weight:600;">⚡ Supplements are the 1%. Food, training, sleep, consistency = the 99%. Don't get this backwards.</p>
+    </div>
+    <div class="supp-grid">
+      <div class="supp-card reveal">
+        <div>
+          <div class="supp-name">Creatine Monohydrate</div>
+          <div class="supp-detail">Most researched supplement in existence. Increases strength, improves body composition, helps maintain muscle during a cut. At 21 with 5x gym sessions, this is a no-brainer. Take any time — consistency beats timing. <br/><strong style="color:var(--text)">Pick:</strong> MyProtein Creatine Monohydrate — ~£10–15 for 500g, lasts months.</div>
+        </div>
+        <div class="supp-dose">5g<small>Daily, anytime</small></div>
+      </div>
+      <div class="supp-card reveal">
+        <div>
+          <div class="supp-name">Whey Protein</div>
+          <div class="supp-detail">You eat a lot of chicken and eggs so you might get close to 180g through food. But on busy student days when meals get skipped, a shake fills the gap. Use it as insurance, not a meal replacement. <br/><strong style="color:var(--text)">Pick:</strong> MyProtein Impact Whey — frequently on sale, solid macros.</div>
+        </div>
+        <div class="supp-dose">1–2 scoops<small>As needed</small></div>
+      </div>
+      <div class="supp-card reveal">
+        <div>
+          <div class="supp-name">Vitamin D3</div>
+          <div class="supp-detail">If you're in a low-sunlight climate or indoors most of the day as a student, you're almost certainly deficient. Low D tanks testosterone, mood, sleep quality and immune function. Take daily with food. <br/><strong style="color:var(--text)">Pick:</strong> Any supermarket own-brand D3 softgels — basically free.</div>
+        </div>
+        <div class="supp-dose">2,000–4,000 IU<small>Daily with food</small></div>
+      </div>
+      <div class="supp-card reveal">
+        <div>
+          <div class="supp-name">Magnesium Glycinate</div>
+          <div class="supp-detail">Your sleep is 5–6 hours and you're training hard. Magnesium helps with sleep quality, muscle recovery and reducing cortisol. You'll notice deeper sleep within 2 weeks. Glycinate form — most absorbable, gentlest on stomach. <br/><strong style="color:var(--text)">Pick:</strong> MyProtein or Holland & Barrett Magnesium — under £10.</div>
+        </div>
+        <div class="supp-dose">300–400mg<small>Before bed</small></div>
+      </div>
+      <div class="supp-card reveal">
+        <div>
+          <div class="supp-name">Omega-3 Fish Oil</div>
+          <div class="supp-detail">Reduces inflammation from 5x weekly training, supports joint health, decent body composition evidence. Important for anyone training regularly. Take with food to avoid fishy burps. <br/><strong style="color:var(--text)">Pick:</strong> MyProtein Omega-3 or supermarket capsules — under £10.</div>
+        </div>
+        <div class="supp-dose">2–3g EPA/DHA<small>Daily with food</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p style="font-family:'Syne',sans-serif; font-size:20px; font-weight:700; margin-bottom:8px;">Go get it, Jihan. 🔥</p>
+    <p style="color:var(--muted);">Your plan. Your food. Your 8 weeks.</p>
+  </div>
+</footer>
+
+<script>
+  function toggleDay(header) {
+    const card = header.closest('.day-card');
+    card.classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
